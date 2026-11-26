@@ -1,0 +1,28 @@
+@model GestaoRequisicoes.Models.Recurso
+
+@{
+    ViewData["Title"] = "Apagar recurso";
+}
+
+<h1>Apagar recurso</h1>
+
+<h3 class="text-danger">Tem a certeza de que quer apagar este recurso?</h3>
+
+<dl class="row">
+    <dt class="col-sm-2">Código</dt>
+    <dd class="col-sm-10">@Model.Codigo</dd>
+
+    <dt class="col-sm-2">Designação</dt>
+    <dd class="col-sm-10">@Model.Designacao</dd>
+
+    <dt class="col-sm-2">Tipo</dt>
+    <dd class="col-sm-10">@Model.Tipo</dd>
+
+    <dt class="col-sm-2">Disponível</dt>
+    <dd class="col-sm-10">@(Model.Disponivel ? "Sim" : "Não")</dd>
+</dl>
+
+<form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+    <button type="submit" class="btn btn-danger">Apagar</button>
+    <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+</form>

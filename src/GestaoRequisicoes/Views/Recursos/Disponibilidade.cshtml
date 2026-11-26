@@ -1,0 +1,61 @@
+@model GestaoRequisicoes.ViewModels.DisponibilidadeViewModel
+
+@{
+    ViewData["Title"] = "Disponibilidade";
+}
+
+<h1>Disponibilidade de recursos</h1>
+
+<form asp-action="Disponibilidade" method="get" class="row g-2 mb-4">
+    <div class="col-md-3">
+        <label asp-for="Data" class="form-label"></label>
+        <input asp-for="Data" class="form-control" />
+    </div>
+    <div class="col-md-3 d-flex align-items-end">
+        <button type="submit" class="btn btn-secondary">Consultar</button>
+    </div>
+</form>
+
+<p>
+    A mostrar o estado dos recursos em <strong>@Model.Data.ToString("dd/MM/yyyy")</strong>.
+    Recursos requisitados: <strong>@Model.Recursos.Count(r => r.Requisitado)</strong> de @Model.Recursos.Count.
+</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Código</th>
+            <th>Designação</th>
+            <th>Tipo</th>
+            <th>Estado nesta data</th>
+            <th>Requisitante</th>
+            <th>Requisitado até</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.Recursos)
+        {
+            <tr class="@(item.Requisitado ? "table-warning" : "")">
+                <td>@item.Codigo</td>
+                <td>@item.Designacao</td>
+                <td>@item.Tipo</td>
+                <td>
+                    @if (item.Requisitado)
+                    {
+                        <span class="badge bg-warning text-dark">Requisitado</span>
+                    }
+                    else if (!item.Disponivel)
+                    {
+                        <span class="badge bg-secondary">Indisponível</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-success">Livre</span>
+                    }
+                </td>
+                <td>@item.Requisitante</td>
+                <td>@(item.DataFim?.ToString("dd/MM/yyyy"))</td>
+            </tr>
+        }
+    </tbody>
+</table>

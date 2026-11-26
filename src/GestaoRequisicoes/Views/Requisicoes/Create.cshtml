@@ -1,0 +1,50 @@
+@model GestaoRequisicoes.ViewModels.RequisicaoCreateViewModel
+
+@{
+    ViewData["Title"] = "Nova requisição";
+}
+
+<h1>Nova requisição</h1>
+
+<div class="row">
+    <div class="col-md-5">
+        <form asp-action="Create" method="post">
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+            <div class="mb-3">
+                <label asp-for="RecursoId" class="form-label"></label>
+                <select asp-for="RecursoId" asp-items="Model.Recursos" class="form-select">
+                    <option value="0">-- Selecione --</option>
+                </select>
+                <span asp-validation-for="RecursoId" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="RequisitanteId" class="form-label"></label>
+                <select asp-for="RequisitanteId" asp-items="Model.Requisitantes" class="form-select">
+                    <option value="0">-- Selecione --</option>
+                </select>
+                <span asp-validation-for="RequisitanteId" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="DataInicio" class="form-label"></label>
+                <input asp-for="DataInicio" class="form-control" />
+                <span asp-validation-for="DataInicio" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="DataFim" class="form-label"></label>
+                <input asp-for="DataFim" class="form-control" />
+                <span asp-validation-for="DataFim" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Guardar</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

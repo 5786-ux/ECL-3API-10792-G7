@@ -1,0 +1,47 @@
+﻿@{
+    ViewData["Title"] = "Início";
+}
+
+<div class="py-4">
+    <h1 class="display-5">Gestão de Requisições de Equipamentos</h1>
+    <p class="lead">Registo e acompanhamento das requisições de portáteis, projetores e outros recursos para as sessões.</p>
+</div>
+
+<div class="row g-3">
+    <div class="col-md-3">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">Recursos</h5>
+                <p class="card-text">Equipamentos disponíveis para requisição.</p>
+                <a asp-controller="Recursos" asp-action="Index" class="btn btn-outline-primary">Abrir</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">Requisitantes</h5>
+                <p class="card-text">Formadores e departamentos que requisitam.</p>
+                <a asp-controller="Requisitantes" asp-action="Index" class="btn btn-outline-primary">Abrir</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">Requisições</h5>
+                <p class="card-text">Criar, pesquisar, devolver e cancelar.</p>
+                <a asp-controller="Requisicoes" asp-action="Index" class="btn btn-outline-primary">Abrir</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">Disponibilidade</h5>
+                <p class="card-text">Ver que recursos estão requisitados numa data.</p>
+                <a asp-controller="Recursos" asp-action="Disponibilidade" class="btn btn-outline-primary">Abrir</a>
+            </div>
+        </div>
+    </div>
+</div>

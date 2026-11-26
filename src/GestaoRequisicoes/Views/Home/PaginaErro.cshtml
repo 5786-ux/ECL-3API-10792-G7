@@ -1,0 +1,15 @@
+@model int
+
+@{
+    ViewData["Title"] = "Erro";
+}
+
+<h1>@(Model == 404 ? "Página ou registo não encontrado" : "Ocorreu um erro")</h1>
+
+<p>
+    @(Model == 404
+        ? "O registo ou a página que tentou abrir não existe."
+        : "Não foi possível concluir o pedido. Tente novamente.")
+</p>
+
+<a asp-controller="Home" asp-action="Index" class="btn btn-primary">Voltar ao início</a>

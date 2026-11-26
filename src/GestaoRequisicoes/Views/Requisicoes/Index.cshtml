@@ -1,0 +1,80 @@
+@model GestaoRequisicoes.ViewModels.RequisicaoIndexViewModel
+
+@{
+    ViewData["Title"] = "Requisições";
+}
+
+<h1>Requisições</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Nova requisição</a>
+</p>
+
+<form asp-action="Index" method="get" class="row g-2 mb-4">
+    <div class="col-md-3">
+        <label asp-for="RecursoId" class="form-label">Recurso</label>
+        <select asp-for="RecursoId" asp-items="Model.Recursos" class="form-select">
+            <option value="">Todos</option>
+        </select>
+    </div>
+    <div class="col-md-3">
+        <label asp-for="RequisitanteId" class="form-label">Requisitante</label>
+        <select asp-for="RequisitanteId" asp-items="Model.Requisitantes" class="form-select">
+            <option value="">Todos</option>
+        </select>
+    </div>
+    <div class="col-md-3">
+        <label asp-for="Estado" class="form-label">Estado</label>
+        <select asp-for="Estado" asp-items="Model.Estados" class="form-select">
+            <option value="">Todos</option>
+        </select>
+    </div>
+    <div class="col-md-3 d-flex align-items-end">
+        <button type="submit" class="btn btn-secondary me-2">Pesquisar</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Limpar</a>
+    </div>
+</form>
+
+@if (!Model.Requisicoes.Any())
+{
+    <p>Não foram encontradas requisições.</p>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Recurso</th>
+                <th>Requisitante</th>
+                <th>Início</th>
+                <th>Fim</th>
+                <th>Estado</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.Requisicoes)
+            {
+                <tr>
+                    <td>@item.Recurso?.Codigo - @item.Recurso?.Designacao</td>
+                    <td>@item.Requisitante?.Nome</td>
+                    <td>@item.DataInicio.ToString("dd/MM/yyyy")</td>
+                    <td>@item.DataFim.ToString("dd/MM/yyyy")</td>
+                    <td>@item.Estado</td>
+                    <td>
+                        @if (item.Estado == GestaoRequisicoes.Models.EstadoRequisicao.Ativa)
+                        {
+                            <form asp-action="Devolver" asp-route-id="@item.Id" method="post" class="d-inline">
+                                <button type="submit" class="btn btn-sm btn-outline-success">Devolver</button>
+                            </form>
+                            <form asp-action="Cancelar" asp-route-id="@item.Id" method="post" class="d-inline"
+                                  onsubmit="return confirm('Tem a certeza de que quer cancelar esta requisição?');">
+                                <button type="submit" class="btn btn-sm btn-outline-danger">Cancelar</button>
+                            </form>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

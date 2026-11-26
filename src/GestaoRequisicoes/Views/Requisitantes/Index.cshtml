@@ -1,0 +1,43 @@
+@model IEnumerable<GestaoRequisicoes.Models.Requisitante>
+
+@{
+    ViewData["Title"] = "Requisitantes";
+}
+
+<h1>Requisitantes</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Novo requisitante</a>
+</p>
+
+@if (!Model.Any())
+{
+    <p>Ainda não existem requisitantes registados.</p>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Nome</th>
+                <th>Email</th>
+                <th>Departamento</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Nome</td>
+                    <td>@item.Email</td>
+                    <td>@item.Departamento</td>
+                    <td>
+                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-secondary">Editar</a>
+                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger">Apagar</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
