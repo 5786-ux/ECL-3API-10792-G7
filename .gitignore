@@ -420,6 +420,9 @@ FodyWeavers.xsd
 *.msix
 *.msixbundle
 *.msm
+*.db
+*.db-shm
+*.db-wal
 *.msp
 
 # Official VS Code C# Dev Kit Extension exclusion
